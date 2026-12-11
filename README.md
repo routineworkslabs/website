@@ -1,6 +1,6 @@
 # Routine Works Labs website
 
-An **Astro** company website for **Routine Works Labs**, the brand of **Routine Works LTD**, at **www.routineworkslabs.com**. Walk n Sit is presented as coming soon, with no store or download link before release.
+An **Astro** company website for **Routine Works Labs**, the brand of **Routine Works LTD**, at **www.routineworkslabs.com**. Walk n Sit is on the App Store, and the site links to its App Store page.
 
 Astro generates static HTML and CSS, so the deployed site needs no application server or database. Shared layouts and components make it straightforward to add products and pages. The site uses local assets and fonts, with Vercel Web Analytics for aggregate visits and Speed Insights for browser performance measurements. It has no contact form or account system. The privacy page describes these tools, hosting logs, and company email.
 
@@ -35,11 +35,11 @@ npm run check
 npm run preview
 ```
 
-The build validates the confirmed company details, generates `dist/`, and checks local links, anchors, metadata, structured data, external scripts, analytics inclusion, app availability claims, and deployment settings. These output checks also run during Vercel builds. `npm run check` runs Astro's TypeScript diagnostics and repeats the output checks.
+The build validates the confirmed company details, generates `dist/`, and checks local links, anchors, metadata, structured data, external scripts, analytics inclusion, store links, and deployment settings. These output checks also run during Vercel builds. `npm run check` runs Astro's TypeScript diagnostics and repeats the output checks.
 
 The production preview runs at `http://127.0.0.1:4173`. To use another port, run `PORT=4174 npm run preview`. It supports `/privacy`, serves the custom 404 with HTTP status 404, and applies the site's security headers. HTTPS upgrade is omitted only in this local HTTP preview. The development server is intended for editing; use the production preview to check the final build and security policy.
 
-Before deployment, review desktop and narrow mobile layouts, navigation, the product status, contact link, privacy page, and an unknown URL. These checks do not confirm that the email inbox can receive messages.
+Before deployment, review desktop and narrow mobile layouts, navigation, the product status and App Store link, contact link, privacy page, and an unknown URL. These checks do not confirm that the email inbox can receive messages.
 
 ## Analytics and performance
 
@@ -55,13 +55,13 @@ For a Vercel preview, confirm both scripts load without CSP errors and that page
 
 ## Update content
 
-- **Company details:** edit `site.config.json`. It contains the brand, registered company name, hostname, public email, optional country, and privacy notice date. `src/data/site.ts` makes these values available to pages and components. Use only confirmed information; do not invent registration data or an address.
+- **Company details:** edit `site.config.json`. It contains the brand, registered company name, hostname, public email, optional country, privacy notice date, and Walk n Sit's App Store link (`walknsitAppStoreUrl`). `src/data/site.ts` makes these values available to pages and components. Use only confirmed information; do not invent registration data or an address.
 - **Homepage:** edit the sections in `src/components/`. Product information is in `ProductSection.astro`; shared navigation is in `Header.astro` and `Footer.astro`.
 - **New pages:** create an `.astro` file in `src/pages/`, reuse `SiteLayout.astro` for metadata and navigation, and include a `<main id="main">` for the skip link. Add public page routes to `src/pages/sitemap.xml.ts`.
 - **Design:** edit `src/styles/global.css`. Files in `public/assets/` are copied directly into the output; the small navigation script and actual Walk n Sit icon live there.
 - **Privacy:** update `src/pages/privacy.astro` and its date whenever the site's actual data handling changes.
 
-The production build requires a company name, hostname, public email, and update date. Country is optional and is not displayed until explicitly added to the page. Keep Walk n Sit marked **Coming soon** until its release details are confirmed.
+The production build requires a company name, hostname, public email, update date, and Walk n Sit's App Store link. Country is optional and is not displayed until explicitly added to the page. The output checks fail on any App Store or Google Play link other than `walknsitAppStoreUrl`.
 
 ## Deploy on Vercel
 
@@ -81,7 +81,7 @@ References: [Astro on Vercel](https://docs.astro.build/en/guides/deploy/vercel/)
 
 Apple's [program enrollment requirements](https://developer.apple.com/help/account/membership/program-enrollment/) state that an organization needs a public, functional website whose domain is associated with the organization, with content beyond a minimal placeholder. Apple also requires an associated work email and checks the legal organization and D-U-N-S details separately.
 
-This website identifies Routine Works LTD, connects it to the Routine Works Labs brand, explains the company's work, describes Walk n Sit honestly before release, and provides company contact and privacy information. Publish it on the company domain and verify its contact details before relying on it for enrollment. A completed website does not guarantee Apple enrollment or D-U-N-S approval.
+This website identifies Routine Works LTD, connects it to the Routine Works Labs brand, explains the company's work, describes Walk n Sit honestly, and provides company contact and privacy information. Publish it on the company domain and verify its contact details before relying on it for enrollment. A completed website does not guarantee Apple enrollment or D-U-N-S approval.
 
 ## Project layout
 

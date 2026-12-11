@@ -432,11 +432,14 @@ h1 {
   color: var(--rust);
   flex: 0 0 auto;
 }
+.product-availability {
+  margin-top: 22px;
+}
 .release-note {
   font-size: 12px;
   line-height: 1.7;
   color: var(--secondary);
-  margin-top: 16px;
+  margin-top: 6px;
   max-width: 395px;
 }
 .approach {
@@ -873,9 +876,11 @@ h1 {
     align-self: center;
     margin-top: 12px;
   }
-  .release-note {
+  .product-availability {
     grid-column: 1 / -1;
     margin-top: 25px;
+  }
+  .release-note {
     max-width: none;
   }
   .products {
@@ -1079,8 +1084,8 @@ h1 {
   .product-features {
     margin-top: 24px;
   }
-  .release-note {
-    margin-top: 14px;
+  .product-availability {
+    margin-top: 18px;
   }
   .section-intro h2,
   .company-copy h2 {

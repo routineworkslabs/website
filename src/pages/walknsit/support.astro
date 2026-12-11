@@ -2,7 +2,7 @@
 import { site } from '../../data/site';
 import SiteLayout from '../../layouts/SiteLayout.astro';
 
-const updated = '13 October 2026';
+const updated = '11 December 2026';
 ---
 
 <SiteLayout
@@ -21,7 +21,8 @@ const updated = '13 October 2026';
     <div class="document-layout">
       <aside class="document-aside">
         <p>Questions, problems, or ideas? Email <a href={site.emailHref}>{site.email}</a> and tell us what happened and which iPhone and iOS version you use.</p>
-        <p>Walk n Sit runs on iPhone with iOS 16.4 or later. It is not yet available on the App Store.</p>
+        <p>Walk n Sit is free for iPhone with iOS 16.4 or later. It’s on the App Store in every country and region except China mainland.</p>
+        <p><a class="text-link" href={site.walknsitAppStoreUrl}>Walk n Sit on the App Store <span aria-hidden="true">↗</span></a></p>
         <p><a class="text-link" href="/walknsit/privacy">Walk n Sit privacy</a></p>
       </aside>
       <div class="document-body">
@@ -52,7 +53,12 @@ const updated = '13 October 2026';
         </section>
         <section>
           <h2>Why isn’t a walk in Apple Health?</h2>
-          <p>Walk n Sit saves a walk to Apple Health only when saving is turned on, Health access is allowed, and the walk was measured: at least a minute of actual walking, with no more than a minute of pauses. It saves the minutes you actually walked as a walking workout. Estimates are never saved.</p>
+          <p>Walk n Sit saves a walk to Apple Health only when Sync walks to Apple Health is on (Settings › Health &amp; walking), the app is allowed to save workouts, and your iPhone measured the walk. Estimates, marked “≈”, are never saved.</p>
+          <p>Each saved walk is a walking workout that covers only the minutes you actually walked, so it needs at least a minute of measured walking. If you pause a walk for more than a minute, it’s saved as separate walks, one for each stretch you walked, so the pause isn’t saved as walking. With saving on, each finished walk shows whether it was saved and, if not, why.</p>
+        </section>
+        <section>
+          <h2>Miles or kilometres</h2>
+          <p>Walk n Sit shows distance in the unit your iPhone uses, which follows the Measurement System in your iPhone’s Settings › General › Language &amp; Region. To choose a unit for Walk n Sit alone, open Settings › Health &amp; walking › Distance in the app and pick km or mi. Auto goes back to your iPhone’s unit.</p>
         </section>
         <section>
           <h2>The app looks out of date</h2>

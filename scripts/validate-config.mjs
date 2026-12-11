@@ -16,6 +16,9 @@ try {
   }
   if (Number.isNaN(Date.parse(config.updatedDate))) throw new Error('updatedDate must be a recognizable date.');
   if (config.country != null && typeof config.country !== 'string') throw new Error('country must be a string when provided.');
+  if (typeof config.walknsitAppStoreUrl !== 'string' || !/^https:\/\/apps\.apple\.com\/app\/[a-z0-9-]+\/id\d+$/.test(config.walknsitAppStoreUrl)) {
+    throw new Error('Set walknsitAppStoreUrl to Walk n Sit’s confirmed App Store link, like https://apps.apple.com/app/walk-n-sit/id123456789.');
+  }
   console.log('Company configuration validated.');
 } catch (error) {
   console.error(`Configuration check failed: ${error.message}`);

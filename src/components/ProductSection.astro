@@ -21,7 +21,7 @@ const features = [
       <div class="product-art-bottom"><span>Walk n Sit</span><span>Sit. Stand. Walk.</span></div>
     </div>
     <div class="product-copy">
-      <div class="product-heading"><h3>Walk n Sit</h3><span class="status"><span aria-hidden="true"></span>Coming soon</span></div>
+      <div class="product-heading"><h3>Walk n Sit</h3><span class="status"><span aria-hidden="true"></span>Available now</span></div>
       <p class="product-statement">Make room<br />for movement.</p>
       <p class="body-copy">A calm movement companion for iPhone. Set a sitting interval, get a reminder to stand, and make room for a short walk.</p>
       <ul class="product-features">
@@ -29,7 +29,10 @@ const features = [
           <li><span class="feature-number">{String(index + 1).padStart(2, '0')}</span><span>{feature}</span></li>
         ))}
       </ul>
-      <p class="release-note">Walk n Sit is not yet available on the App Store. We’ll share its release here when it’s ready.</p>
+      <div class="product-availability">
+        <a class="text-link" href={site.walknsitAppStoreUrl}>View on the App Store <span aria-hidden="true">↗</span></a>
+        <p class="release-note">Free for iPhone with iOS 16.4 or later.</p>
+      </div>
     </div>
   </div>
 </section>
