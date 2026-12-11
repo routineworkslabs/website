@@ -94,9 +94,11 @@ async function main() {
         fail(`${filename}: executable scripts must be external files.`);
       }
     }
-    if (/https?:\/\/(?:apps\.apple\.com|itunes\.apple\.com|play\.google\.com)\b/i.test(html)) fail(`${filename}: Walk n Sit is unreleased; remove store links.`);
+    for (const [link] of html.matchAll(/https?:\/\/(?:apps\.apple\.com|itunes\.apple\.com|play\.google\.com)[^\s"'<>]*/gi)) {
+      if (decodeHtml(link) !== config.walknsitAppStoreUrl) fail(`${filename}: unconfirmed store link ${decodeHtml(link)}; link Walk n Sit only to walknsitAppStoreUrl in site.config.json.`);
+    }
     const visibleText = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-    if (/\b(?:download (?:now|the app|walk\s*n\s*sit)|download on the app store|get it on google play|available now on (?:the )?app store)\b/i.test(visibleText)) fail(`${filename}: remove app-download availability claims until release.`);
+    if (/\bget it on google play\b/i.test(visibleText)) fail(`${filename}: Walk n Sit is for iPhone only; remove Google Play claims.`);
     for (const tag of html.match(/<(?:a|link|script|img|source|video)\b[^>]*>/gi) ?? []) {
       for (const name of ['href', 'src', 'poster']) {
         const reference = attribute(tag, name);
@@ -113,7 +115,7 @@ async function main() {
     console.error(`Site checks failed (${failures.length}):\n${failures.map((message) => `- ${message}`).join('\n')}`);
     process.exitCode = 1;
   } else {
-    console.log(`Checked ${pages.size} pages: local links, anchors, metadata, external scripts, analytics (${analyticsEnabled ? 'Vercel' : 'off'}), app availability claims, and deployment settings passed.`);
+    console.log(`Checked ${pages.size} pages: local links, anchors, metadata, external scripts, analytics (${analyticsEnabled ? 'Vercel' : 'off'}), store links, and deployment settings passed.`);
     if (!config.email) console.warn('This is a draft check. A confirmed public email is still required for a production build.');
   }
 }
